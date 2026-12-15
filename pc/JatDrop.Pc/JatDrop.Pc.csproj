@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>JatDrop.Pc</RootNamespace>
+    <AssemblyName>JATDrop</AssemblyName>
+    <ApplicationIcon>icono.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>JAT Drop</Product>
+    <Company>JanOceans</Company>
+    <Copyright>JAT – Jorge Andrés Toledo · Cuenca, Ecuador · diciembre 2026</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="icono.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\nucleo\JatDrop.Core\JatDrop.Core.csproj" />
+  </ItemGroup>
+</Project>
