@@ -82,6 +82,7 @@ class MainActivity : Pantalla() {
         super.onNewIntent(intent)
         setIntent(intent)
         recibirCompartidos(intent)
+        pruebasAutomaticas(intent)
     }
 
     override fun onResume() {
@@ -114,7 +115,7 @@ class MainActivity : Pantalla() {
     private fun pintar() {
         val ips = Descubridor.misIps().filter { !it.startsWith("10.0.2.") || demo }
         val equipos = if (demo) equiposDemo() else Red.dispositivos
-        estado.text = "Este celular: ${Ajustes.nombre(this)}" + (if (demo) " · 192.168.1.34" else if (ips.isNotEmpty()) " · " + ips.joinToString(", ") else " · ⚠ sin WiFi") +
+        estado.text = "Este celular: ${if (demo) "Redmi de Jorge" else Ajustes.nombre(this)}" + (if (demo) " · 192.168.1.34" else if (ips.isNotEmpty()) " · " + ips.joinToString(", ") else " · ⚠ sin WiFi") +
             (if (!demo && Red.error != null) "\n⚠ ${Red.error}" else "")
 
         val comp = Red.compartidos
@@ -203,7 +204,7 @@ class MainActivity : Pantalla() {
         val v = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(22), dp(18), dp(22), dp(4)) }
         v.addView(texto((if (o.equipoEmisor == "celular") "📱 " else "💻 ") + o.nombreEmisor, 22f, TEXTO, true))
         v.addView(texto("quiere enviarte ${o.resumen()}", 18f, GRIS).apply { setPadding(0, dp(4), 0, dp(10)) })
-        for (a in o.archivos.take(5)) v.addView(texto("• ${a.nombre}  (${Protocolo.tamano(a.tamano)})", 16f, TEXTO).apply { maxLines = 1 })
+        for (a in o.archivos.take(5)) v.addView(texto("• ${a.nombre}  (${Protocolo.tamano(a.tamano)})", 16f, TEXTO).apply { maxLines = 2 })
         if (o.archivos.size > 5) v.addView(texto("… y ${o.archivos.size - 5} más", 16f, GRIS))
         val siempre = CheckBox(this).apply { text = "Aceptar siempre de ${o.nombreEmisor}"; textSize = 17f; setPadding(0, dp(10), 0, 0) }
         v.addView(siempre)

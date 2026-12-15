@@ -26,9 +26,10 @@ adb shell ls -la "/sdcard/Download/JAT\ Drop/Envio\ PC/" "/sdcard/Download/JAT\ 
 dotnet "$PR" recibir /tmp/emu_rec 54541 1 > /tmp/emu_rec.log 2>&1 &
 RP=$!
 sleep 4
+adb shell am force-stop $PKG
 adb shell am start -n $PKG/$ACT.MainActivity --es enviar_a 10.0.2.2:54541
-for i in $(seq 1 60); do kill -0 $RP 2>/dev/null || break; sleep 1; done
-wait $RP; CODIGO=$?
+for i in $(seq 1 90); do kill -0 $RP 2>/dev/null || break; sleep 1; done
+if kill -0 $RP 2>/dev/null; then kill $RP; CODIGO=9; else wait $RP; CODIGO=$?; fi
 cat /tmp/emu_rec.log
 if [ $CODIGO -eq 0 ] && [ -f "/tmp/emu_rec/Prueba desde Android ñ.bin" ] && [ -f "/tmp/emu_rec/Carpeta Android/nota.txt" ]; then
   echo "OK Android → PC"

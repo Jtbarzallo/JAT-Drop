@@ -32,12 +32,15 @@ android {
 
     buildTypes {
         getByName("release") {
+            manifestPlaceholders["exportarPantallas"] = "false"
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("jat")
         }
         getByName("debug") {
             signingConfig = signingConfigs.getByName("jat")
             applicationIdSuffix = ".prueba"
+            // solo en la versión de prueba: abrir pantallas desde las pruebas automáticas (capturas)
+            manifestPlaceholders["exportarPantallas"] = "true"
         }
     }
 

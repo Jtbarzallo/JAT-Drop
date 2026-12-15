@@ -61,7 +61,7 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Width="230" Margin="6" Padding="14" CornerRadius="12" Background="{StaticResource Fondo}"
+                                        <Border Width="270" Margin="6" Padding="12" CornerRadius="12" Background="{StaticResource Fondo}"
                                                 BorderBrush="{StaticResource Borde}" BorderThickness="2" AllowDrop="True" Tag="{Binding}"
                                                 Drop="Tarjeta_Drop" DragEnter="Tarjeta_DragEnter" DragLeave="Tarjeta_DragLeave"
                                                 MouseLeftButtonUp="Tarjeta_Click" Cursor="Hand">
@@ -70,8 +70,8 @@
                                                 <TextBlock Text="{Binding Nombre}" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock Text="{Binding Detalle}" Foreground="#555" HorizontalAlignment="Center"/>
                                                 <UniformGrid Columns="2" Margin="0,10,0,0">
-                                                    <Button Content="📄 Archivos" Click="ElegirArchivos_Click" Tag="{Binding}"/>
-                                                    <Button Content="📁 Carpeta" Click="ElegirCarpeta_Click" Tag="{Binding}"/>
+                                                    <Button Content="📄 Archivos" Padding="6,5" Click="ElegirArchivos_Click" Tag="{Binding}"/>
+                                                    <Button Content="📁 Carpeta" Padding="6,5" Click="ElegirCarpeta_Click" Tag="{Binding}"/>
                                                 </UniformGrid>
                                             </StackPanel>
                                         </Border>

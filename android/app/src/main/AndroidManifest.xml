@@ -44,8 +44,8 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
-        <activity android:name=".ActividadActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="portrait" />
-        <activity android:name=".AjustesActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ActividadActivity" android:exported="${exportarPantallas}" android:launchMode="singleTask" android:screenOrientation="portrait" />
+        <activity android:name=".AjustesActivity" android:exported="${exportarPantallas}" android:launchMode="singleTask" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
 
         <service
             android:name=".Servicio"
