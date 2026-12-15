@@ -22,6 +22,7 @@ public sealed class Descubridor : IDisposable
     readonly Identidad _yo;
     readonly bool _anunciar;
     readonly int _puertoUdp;
+    readonly bool _puertoPropio;
     readonly ConcurrentDictionary<string, Dispositivo> _vistos = new();
     UdpClient? _udp;
     CancellationTokenSource? _cts;
@@ -30,8 +31,10 @@ public sealed class Descubridor : IDisposable
     public event Action? Cambio;
     public string? Error { get; private set; }
 
-    public Descubridor(Identidad yo, bool anunciar, int puertoUdp = Protocolo.PuertoDescubrimiento)
-    { _yo = yo; _anunciar = anunciar; _puertoUdp = puertoUdp; }
+    /// <param name="puertoPropio">true = escucha en un puerto libre propio y solo recibe respuestas directas
+    /// (lo usa Explorador JAT para no pelear el puerto con JAT Drop abierto en la misma PC).</param>
+    public Descubridor(Identidad yo, bool anunciar, int puertoUdp = Protocolo.PuertoDescubrimiento, bool puertoPropio = false)
+    { _yo = yo; _anunciar = anunciar; _puertoUdp = puertoUdp; _puertoPropio = puertoPropio; }
 
     public IReadOnlyList<Dispositivo> Dispositivos =>
         _vistos.Values.Where(d => DateTime.UtcNow - d.Visto < Caducidad && d.Recibe)
@@ -46,7 +49,7 @@ public sealed class Descubridor : IDisposable
             // Permite que JAT Drop y Explorador JAT escuchen a la vez en el mismo puerto
             s.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
             s.EnableBroadcast = true;
-            s.Bind(new IPEndPoint(IPAddress.Any, _puertoUdp));
+            s.Bind(new IPEndPoint(IPAddress.Any, _puertoPropio ? 0 : _puertoUdp));
             _udp = new UdpClient { Client = s };
         }
         catch (Exception ex) { Error = "No se pudo escuchar la red: " + ex.Message; return; }
@@ -103,7 +106,7 @@ public sealed class Descubridor : IDisposable
         while (!ct.IsCancellationRequested)
         {
             if (_anunciar) Difundir(MensajeHola());
-            if (vuelta % 3 == 0 || vuelta < 3) Difundir(Mensaje("busco"));
+            if (!_anunciar || vuelta % 3 == 0 || vuelta < 3) Difundir(Mensaje("busco"));
             // quitar los que ya no se oyen
             bool quito = false;
             foreach (var (id, d) in _vistos)

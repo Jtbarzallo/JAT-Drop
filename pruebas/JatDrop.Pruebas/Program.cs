@@ -259,6 +259,18 @@ await Prueba("Descubrimiento: un emisor encuentra al receptor (pregunta directa)
     Igual("Redmi de Jorge", d.Nombre); Igual("celular", d.Equipo); Igual(53531, d.Puerto); Igual("📱", d.Icono);
     Cierto(receptor.Dispositivos.Count == 0, "el que solo busca no aparece como receptor");
 });
+await Prueba("Descubrimiento con puerto propio (Explorador JAT junto a JAT Drop en la misma PC)", async c =>
+{
+    int pu = Puerto();
+    using var receptor = new Descubridor(new Identidad("rec-2", "PC de Jorge", "pc"), anunciar: true, puertoUdp: pu);
+    receptor.Iniciar();
+    using var explorador = new Descubridor(new Identidad("exp-1", "Explorador JAT", "pc", 0, false), anunciar: false, puertoUdp: pu, puertoPropio: true);
+    var visto = new TaskCompletionSource();
+    explorador.Cambio += () => { if (explorador.Dispositivos.Any(d => d.Id == "rec-2")) visto.TrySetResult(); };
+    explorador.Iniciar();
+    for (int i = 0; i < 20 && !visto.Task.IsCompleted; i++) { explorador.BuscarEn(IPAddress.Loopback, pu); await Task.Delay(200); }
+    Cierto(visto.Task.IsCompleted, "no lo encontró con puerto propio");
+});
 await Prueba("Descubrimiento: ignora mensajes de otras apps y basura", async c =>
 {
     int pu = Puerto();
